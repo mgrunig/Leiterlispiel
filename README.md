@@ -2,15 +2,26 @@
 
 Das Leiterlispiel als 3D Browserspiel für eine bis vier Figuren, jede wahlweise von einem Menschen oder vom Computer gespielt. Brett und Regeln orientieren sich an der [Vorlage von muster-vorlage.ch](https://muster-vorlage.ch/leiterlispiel-vorlage/), Grafik und Klänge entstehen vollständig im Code.
 
-## Starten
+## Sofort spielen
 
-Benötigt wird nur Node.js, es gibt keinen Build und nichts zu installieren.
+[`dist/Leiterlispiel.html`](dist/Leiterlispiel.html) enthält das komplette Spiel in einer Datei. Herunterladen, doppelklicken, spielen, auch ohne Internet. Diese Datei kann beliebig weitergegeben werden.
+
+## Entwickeln
+
+Benötigt wird nur Node.js, für den lokalen Server ist nichts zu installieren.
 
 ```
 npm start
 ```
 
-Danach http://localhost:5173 öffnen. Ein Doppelklick auf `index.html` genügt nicht, weil Browser JavaScript Module nur über einen Webserver laden. Das Repo läuft unverändert auch auf GitHub Pages (Settings, Pages, Branch `main`, Ordner `/`).
+Danach http://localhost:5173 öffnen. Ein Doppelklick auf `index.html` im Hauptordner genügt nicht, weil Browser JavaScript Module nur über einen Webserver laden. Das Repo läuft unverändert auch auf GitHub Pages (Settings, Pages, Branch `main`, Ordner `/`).
+
+Nach Änderungen am Code wird die Einzeldatei so neu erzeugt:
+
+```
+npm install
+npm run build
+```
 
 ## Elemente
 
