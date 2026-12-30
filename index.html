@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Leiterlispiel 3D</title>
+  <meta name="description" content="Das Leiterlispiel als 3D Browserspiel mit beweglichen Leitern, Schlangen, Raketen und Blumen.">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+  <script type="module" src="src/main.js"></script>
+</head>
+<body>
+  <canvas id="stage" aria-label="Dreidimensionales Spielbrett"></canvas>
+
+  <header id="top">
+    <h1>Leiterlispiel</h1>
+    <ul id="players" aria-label="Spielstand"></ul>
+    <nav aria-label="Spiel">
+      <button id="new" type="button">Neues Spiel</button>
+      <button id="mute" type="button">Ton an</button>
+      <button id="speed" type="button">Tempo normal</button>
+    </nav>
+  </header>
+
+  <div id="bar">
+    <p id="message" aria-live="polite"></p>
+    <button id="roll" type="button" class="primary" disabled>Würfeln</button>
+    <button id="again" type="button" class="primary" hidden>Nochmals spielen</button>
+  </div>
+
+  <dialog id="setup" aria-labelledby="setup-title">
+    <form id="setup-form">
+      <h2 id="setup-title">Wer spielt mit?</h2>
+      <div id="setup-players"></div>
+      <label class="check"><input type="checkbox" id="wander"> <span>Brett in Bewegung<small>Nach jeder Runde wandert ein Element auf neue Felder.</small></span></label>
+      <label class="check"><input type="checkbox" id="exact"> <span>Ziel genau treffen<small>Wer zu viel würfelt, läuft vom Ziel wieder zurück.</small></span></label>
+      <details>
+        <summary>Spielregeln</summary>
+        <p>Grüne Felder bringen dich mit Leiter, Rakete oder Blume nach oben. Rote Felder schicken dich über Schlange oder Rutschbahn nach unten. Beim Stern würfelst du nochmals, beim Pausenzeichen setzt du eine Runde aus. Wer zuerst Feld 100 erreicht, gewinnt.</p>
+        <p>Würfeln mit der Leertaste, dem Knopf oder einem Klick auf den Würfel. Ziehen dreht die Kamera, das Mausrad zoomt.</p>
+      </details>
+      <button id="start" type="submit" class="primary">Spiel starten</button>
+    </form>
+  </dialog>
+
+  <p id="nowebgl" hidden>Dieser Browser kann keine 3D Grafik darstellen. Bitte aktiviere WebGL oder öffne das Spiel in einem anderen Browser.</p>
+  <noscript>Für dieses Spiel muss JavaScript aktiviert sein.</noscript>
+</body>
+</html>

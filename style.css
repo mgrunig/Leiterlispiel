@@ -1,0 +1,71 @@
+:root {
+  --ink: #1d2f45;
+  --paper: #fffdf6;
+  --line: #d5dbe3;
+  --accent: #c42f25;
+  font: 16px/1.4 ui-rounded, "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  color: var(--ink);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #bfe3f2; }
+#stage { position: fixed; inset: 0; display: block; touch-action: none; cursor: grab; }
+#stage:active { cursor: grabbing; }
+
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; border-radius: 10px; padding: 9px 14px; background: var(--paper); font-weight: 600; }
+button:hover:not(:disabled) { background: #fff1c9; }
+:focus-visible { outline: 3px solid #1d4fb8; outline-offset: 2px; }
+.primary { background: var(--accent); color: #fff; font-size: 1.15rem; font-weight: 700; padding: 13px 30px; border-radius: 12px; }
+.primary:hover:not(:disabled) { background: #a3241b; }
+.primary:disabled { background: #d9dde2; color: #5b6878; cursor: default; }
+
+#top { position: fixed; inset: 0 0 auto; padding: 16px 18px; pointer-events: none; }
+#top > * { pointer-events: auto; }
+h1 { margin: 0 0 10px; width: max-content; font-size: 1.7rem; line-height: 1.1; font-weight: 800; }
+#players { list-style: none; margin: 0; padding: 0; width: 230px; display: grid; gap: 6px; }
+#players li { display: flex; align-items: center; gap: 9px; padding: 8px 12px; border-radius: 10px; background: #fffdf6e0; }
+#players li::before { content: ""; flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--color); }
+#players li[aria-current] { background: var(--paper); box-shadow: 0 0 0 3px var(--color); }
+.name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.cell { font-variant-numeric: tabular-nums; white-space: nowrap; }
+nav { position: absolute; top: 16px; right: 18px; display: flex; gap: 8px; }
+
+#bar { position: fixed; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(620px, calc(100% - 24px)); display: flex; align-items: center; gap: 14px; padding: 10px 10px 10px 18px; border-radius: 16px; background: var(--paper); box-shadow: 0 6px 22px #1d2f4533; }
+#message { flex: 1; margin: 0; min-height: 2.8em; display: flex; align-items: center; font-weight: 600; }
+#bar .primary { flex: none; }
+
+dialog { width: min(440px, calc(100% - 24px)); max-height: calc(100% - 24px); padding: 24px; border: 0; border-radius: 18px; background: var(--paper); color: inherit; box-shadow: 0 18px 60px #1d2f4566; }
+dialog::backdrop { background: #1d2f4547; }
+h2 { margin: 0 0 14px; font-size: 1.45rem; }
+#setup-players { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-bottom: 16px; }
+.row { display: flex; gap: 8px; align-items: center; }
+.row::before { content: ""; flex: none; width: 18px; height: 18px; border-radius: 50%; background: var(--color); }
+.row input { flex: 1; min-width: 0; width: 0; }
+.row select { flex: none; width: 7.6em; }
+.row input, .row select { padding: 9px 11px; border: 1.5px solid var(--line); border-radius: 9px; background: #fff; }
+.row input:disabled { opacity: .45; }
+.check { display: flex; gap: 10px; padding: 7px 0; font-weight: 600; cursor: pointer; }
+.check input { width: 19px; height: 19px; margin: 2px 0 0; accent-color: var(--accent); }
+small { display: block; font-size: .88rem; font-weight: 400; color: #4c5c6f; }
+details { margin: 10px 0 18px; }
+summary { cursor: pointer; font-weight: 600; }
+details p { margin: 8px 0 0; }
+#start { width: 100%; }
+#nowebgl, noscript { position: fixed; inset: auto 0 45%; margin: auto; padding: 18px 22px; width: min(420px, calc(100% - 24px)); background: var(--paper); border-radius: 12px; }
+
+@media (max-width: 759px) {
+  #top { padding: 10px; }
+  h1 { font-size: 1.2rem; margin: 7px 0 12px; }
+  nav { top: 10px; right: 10px; gap: 5px; }
+  nav button { padding: 8px 9px; font-size: .82rem; }
+  #players { width: 100%; grid-template-columns: 1fr 1fr; }
+  #players li { padding: 6px 10px; font-size: .92rem; }
+  .primary { padding: 12px 20px; font-size: 1.05rem; }
+}
+@media (max-width: 519px) {
+  h1 { display: none; }
+  nav { position: static; margin-top: 6px; }
+  nav button { flex: 1; }
+  dialog { padding: 18px; }
+}

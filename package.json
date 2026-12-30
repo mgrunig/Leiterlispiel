@@ -1,0 +1,11 @@
+{
+  "name": "leiterlispiel",
+  "version": "1.0.0",
+  "description": "Leiterlispiel als 3D Browserspiel mit beweglichen Elementen",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/*.test.js"
+  }
+}
