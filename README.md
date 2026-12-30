@@ -4,6 +4,8 @@ Das Leiterlispiel als 3D Browserspiel für eine bis vier Figuren, jede wahlweise
 
 ## Sofort spielen
 
+Online: **https://mgrunig.github.io/Leiterlispiel/**
+
 [`dist/Leiterlispiel.html`](dist/Leiterlispiel.html) enthält das komplette Spiel in einer Datei. Herunterladen, doppelklicken, spielen, auch ohne Internet. Diese Datei kann beliebig weitergegeben werden.
 
 ## Entwickeln
@@ -14,7 +16,7 @@ Benötigt wird nur Node.js, für den lokalen Server ist nichts zu installieren.
 npm start
 ```
 
-Danach http://localhost:5173 öffnen. Ein Doppelklick auf `index.html` im Hauptordner genügt nicht, weil Browser JavaScript Module nur über einen Webserver laden. Das Repo läuft unverändert auch auf GitHub Pages (Settings, Pages, Branch `main`, Ordner `/`).
+Danach http://localhost:5173 öffnen. Ein Doppelklick auf `index.html` im Hauptordner genügt nicht, weil Browser JavaScript Module nur über einen Webserver laden. GitHub Pages veröffentlicht jeden Push auf `main` automatisch.
 
 Nach Änderungen am Code wird die Einzeldatei so neu erzeugt:
 
